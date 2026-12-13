@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.ipynb_checkpoints/
+.DS_Store
+# dữ liệu thô và trọng số lớn: không commit
+data/raw/*
+!data/raw/.gitkeep
+models/**/*.pt
+models/**/*.bin
+models/**/*.safetensors
+models/**/*.pkl
+models/**/*.joblib
+models/**/*.h5
+!models/**/.gitkeep

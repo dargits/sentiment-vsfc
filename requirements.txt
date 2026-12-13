@@ -1,0 +1,28 @@
+# Ghim phiên bản (Python 3.11). Các phiên bản sẽ được kiểm chứng khi cài thật và chỉnh nếu cần.
+# PyTorch bản CPU: cài bằng  pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# (trên Colab, torch có sẵn bản GPU; chỉ cần cài phần còn lại).
+
+# Dữ liệu / ML
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+scikit-learn==1.5.2
+joblib==1.4.2
+matplotlib==3.9.2
+
+# Học sâu
+torch==2.4.1
+transformers==4.44.2
+
+# Tách từ tiếng Việt (chỉ dùng MỘT thư viện)
+pyvi==0.1.1
+
+# Web
+fastapi==0.115.0
+uvicorn==0.30.6
+python-multipart==0.0.9
+jinja2==3.1.4
+
+# Test
+pytest==8.3.3
+httpx==0.27.2
