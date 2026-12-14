@@ -16,6 +16,7 @@ Ví dụ:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import gc
 from pathlib import Path
 from typing import Any
@@ -74,6 +75,14 @@ def _free_memory() -> None:
         torch.cuda.empty_cache()
 
 
+def _amp_ctx(use_fp16: bool):
+    return torch.amp.autocast("cuda") if use_fp16 else contextlib.nullcontext()
+
+
+def _pad_id(tokenizer: Any) -> int:
+    return int(tokenizer.pad_token_id) if tokenizer.pad_token_id is not None else 0
+
+
 @torch.no_grad()
 def _predict_loader(
     model: Any, loader: DataLoader, device: torch.device, use_fp16: bool
@@ -83,7 +92,7 @@ def _predict_loader(
     for batch in loader:
         input_ids = batch["input_ids"].to(device)
         attention_mask = batch["attention_mask"].to(device)
-        with torch.amp.autocast("cuda", enabled=use_fp16):
+        with _amp_ctx(use_fp16):
             logits = model(input_ids=input_ids, attention_mask=attention_mask).logits
         preds.extend(logits.argmax(dim=-1).cpu().tolist())
     return preds
@@ -124,14 +133,14 @@ def _measure_inference(
             enc = tokenizer(
                 cleaned, truncation=True, max_length=max_len, return_tensors="pt"
             )
-            with torch.no_grad(), torch.amp.autocast("cuda", enabled=use_fp16):
+            with torch.no_grad(), _amp_ctx(use_fp16):
                 model(
                     input_ids=enc["input_ids"].to(device),
                     attention_mask=enc["attention_mask"].to(device),
                 )
     avg_one_ms = (t_one.elapsed / max(len(sample), 1)) * 1000.0
 
-    collator = make_phobert_collator(tokenizer.pad_token_id)
+    collator = make_phobert_collator(_pad_id(tokenizer))
     with Timer() as t_all:
         cleaned_all = clean_texts(raw_texts, DEFAULT_CONFIG)
         ds = PhoBERTDataset(cleaned_all, None, tokenizer, max_len=max_len)
@@ -166,7 +175,7 @@ def train_single_phobert(
 ) -> tuple[Any, dict[str, Any], list[dict[str, Any]], float]:
     """Fine-tune 1 cấu hình PhoBERT, chọn epoch tốt nhất theo val_macro_f1."""
     set_seed(seed)
-    collator = make_phobert_collator(tokenizer.pad_token_id)
+    collator = make_phobert_collator(_pad_id(tokenizer))
     train_loader = DataLoader(
         train_ds, batch_size=cfg["batch_size"], shuffle=True, collate_fn=collator
     )
@@ -186,8 +195,10 @@ def train_single_phobert(
     )
     total_steps = max(len(train_loader) * cfg["epochs"], 1)
     warmup_steps = int(total_steps * warmup_ratio)
-    scheduler = get_linear_schedule_with_warmup(optimizer, warmup_steps, total_steps)
-    scaler = torch.amp.GradScaler("cuda", enabled=use_fp16)
+    scheduler = get_linear_schedule_with_warmup(
+        optimizer, num_warmup_steps=warmup_steps, num_training_steps=total_steps
+    )
+    scaler = torch.amp.GradScaler("cuda") if use_fp16 else None
 
     best_f1 = -1.0
     best_state_cpu: dict[str, torch.Tensor] | None = None
@@ -204,16 +215,21 @@ def train_single_phobert(
                 input_ids = batch["input_ids"].to(device)
                 attention_mask = batch["attention_mask"].to(device)
                 batch_y = batch["labels"].to(device)
-                with torch.amp.autocast("cuda", enabled=use_fp16):
+                with _amp_ctx(use_fp16):
                     logits = model(
                         input_ids=input_ids, attention_mask=attention_mask
                     ).logits
                     loss = criterion(logits, batch_y)
-                scaler.scale(loss).backward()
-                scaler.unscale_(optimizer)
-                nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-                scaler.step(optimizer)
-                scaler.update()
+                if scaler is not None:
+                    scaler.scale(loss).backward()
+                    scaler.unscale_(optimizer)
+                    nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                    scaler.step(optimizer)
+                    scaler.update()
+                else:
+                    loss.backward()
+                    nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                    optimizer.step()
                 scheduler.step()
                 total_loss += float(loss.item())
                 n_batches += 1
@@ -348,7 +364,7 @@ def run_phobert_experiment(
 
     # 2. Đánh giá TEST cho cấu hình tốt nhất trên danh sách seed
     run_seeds = seeds if seeds else [seed]
-    collator = make_phobert_collator(tokenizer.pad_token_id)
+    collator = make_phobert_collator(_pad_id(tokenizer))
     test_loader = DataLoader(
         test_ds, batch_size=best_cfg["batch_size"], shuffle=False, collate_fn=collator
     )
