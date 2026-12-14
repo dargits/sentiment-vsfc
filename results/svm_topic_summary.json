@@ -1,0 +1,84 @@
+{
+  "task": "topic",
+  "seed": 42,
+  "selected_config": {
+    "name": "word_char_C0.5_balanced",
+    "ngram_max": 2,
+    "c": 0.5,
+    "class_weight": "balanced",
+    "use_char": true
+  },
+  "model_size_mb": 0.7746,
+  "train_time_s": 1.5667,
+  "inference": {
+    "infer_1_sentence_ms": 1.331,
+    "infer_test_total_s": 0.8764,
+    "infer_test_n": 3166,
+    "infer_1000_est_s": 0.2768
+  },
+  "majority_baseline_test": {
+    "majority_class": "giảng viên",
+    "accuracy": 0.7233101705622236,
+    "macro_f1": 0.20986070381231672
+  },
+  "validation": {
+    "accuracy": 0.8610233733417562,
+    "macro_f1": 0.7594023498193716,
+    "per_class": {
+      "giảng viên": {
+        "precision": 0.9386834986474302,
+        "recall": 0.9044309296264118,
+        "f1": 0.9212389380530973,
+        "support": 1151
+      },
+      "chương trình đào tạo": {
+        "precision": 0.6687306501547987,
+        "recall": 0.8089887640449438,
+        "f1": 0.7322033898305085,
+        "support": 267
+      },
+      "cơ sở vật chất": {
+        "precision": 0.8888888888888888,
+        "recall": 0.9142857142857143,
+        "f1": 0.9014084507042254,
+        "support": 70
+      },
+      "khác": {
+        "precision": 0.5316455696202531,
+        "recall": 0.4421052631578947,
+        "f1": 0.4827586206896552,
+        "support": 95
+      }
+    }
+  },
+  "test": {
+    "accuracy": 0.8547062539481997,
+    "macro_f1": 0.7529428545860859,
+    "per_class": {
+      "giảng viên": {
+        "precision": 0.9363346975898136,
+        "recall": 0.8991266375545851,
+        "f1": 0.9173535308531967,
+        "support": 2290
+      },
+      "chương trình đào tạo": {
+        "precision": 0.6626506024096386,
+        "recall": 0.7692307692307693,
+        "f1": 0.7119741100323624,
+        "support": 572
+      },
+      "cơ sở vật chất": {
+        "precision": 0.910958904109589,
+        "recall": 0.9172413793103448,
+        "f1": 0.9140893470790378,
+        "support": 145
+      },
+      "khác": {
+        "precision": 0.4713375796178344,
+        "recall": 0.46540880503144655,
+        "f1": 0.46835443037974683,
+        "support": 159
+      }
+    }
+  }
+}

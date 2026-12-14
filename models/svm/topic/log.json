@@ -1,0 +1,181 @@
+{
+  "seed": 42,
+  "hparams": {
+    "model": "LinearSVC+TF-IDF",
+    "task": "topic",
+    "name": "word_char_C0.5_balanced",
+    "ngram_max": 2,
+    "c": 0.5,
+    "class_weight": "balanced",
+    "use_char": true,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "preprocess": {
+      "normalize_unicode": true,
+      "lowercase": true,
+      "remove_urls_emails": true,
+      "collapse_repeats": true,
+      "expand_abbreviations": true,
+      "segment": true
+    }
+  },
+  "metrics": {
+    "validation": {
+      "n_samples": 1583,
+      "accuracy": 0.8610233733417562,
+      "macro_precision": 0.7569871518278428,
+      "macro_recall": 0.7674526677787411,
+      "macro_f1": 0.7594023498193716,
+      "weighted_f1": 0.8621636028418659,
+      "per_class": {
+        "giảng viên": {
+          "precision": 0.9386834986474302,
+          "recall": 0.9044309296264118,
+          "f1": 0.9212389380530973,
+          "support": 1151
+        },
+        "chương trình đào tạo": {
+          "precision": 0.6687306501547987,
+          "recall": 0.8089887640449438,
+          "f1": 0.7322033898305085,
+          "support": 267
+        },
+        "cơ sở vật chất": {
+          "precision": 0.8888888888888888,
+          "recall": 0.9142857142857143,
+          "f1": 0.9014084507042254,
+          "support": 70
+        },
+        "khác": {
+          "precision": 0.5316455696202531,
+          "recall": 0.4421052631578947,
+          "f1": 0.4827586206896552,
+          "support": 95
+        }
+      },
+      "confusion_matrix": [
+        [
+          1041,
+          84,
+          4,
+          22
+        ],
+        [
+          34,
+          216,
+          2,
+          15
+        ],
+        [
+          3,
+          3,
+          64,
+          0
+        ],
+        [
+          31,
+          20,
+          2,
+          42
+        ]
+      ],
+      "labels": [
+        "giảng viên",
+        "chương trình đào tạo",
+        "cơ sở vật chất",
+        "khác"
+      ]
+    },
+    "test": {
+      "n_samples": 3166,
+      "accuracy": 0.8547062539481997,
+      "macro_precision": 0.7453204459317189,
+      "macro_recall": 0.7627518977817864,
+      "macro_f1": 0.7529428545860859,
+      "weighted_f1": 0.8575489849492015,
+      "per_class": {
+        "giảng viên": {
+          "precision": 0.9363346975898136,
+          "recall": 0.8991266375545851,
+          "f1": 0.9173535308531967,
+          "support": 2290
+        },
+        "chương trình đào tạo": {
+          "precision": 0.6626506024096386,
+          "recall": 0.7692307692307693,
+          "f1": 0.7119741100323624,
+          "support": 572
+        },
+        "cơ sở vật chất": {
+          "precision": 0.910958904109589,
+          "recall": 0.9172413793103448,
+          "f1": 0.9140893470790378,
+          "support": 145
+        },
+        "khác": {
+          "precision": 0.4713375796178344,
+          "recall": 0.46540880503144655,
+          "f1": 0.46835443037974683,
+          "support": 159
+        }
+      },
+      "confusion_matrix": [
+        [
+          2059,
+          171,
+          7,
+          53
+        ],
+        [
+          100,
+          440,
+          4,
+          28
+        ],
+        [
+          3,
+          7,
+          133,
+          2
+        ],
+        [
+          37,
+          46,
+          2,
+          74
+        ]
+      ],
+      "labels": [
+        "giảng viên",
+        "chương trình đào tạo",
+        "cơ sở vật chất",
+        "khác"
+      ]
+    }
+  },
+  "train_time_s": 1.5667,
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "torch": "2.4.1",
+    "transformers": "4.44.2",
+    "pyvi": "0.1.1",
+    "fastapi": "0.115.0"
+  },
+  "timestamp": "2026-12-13T17:51:08",
+  "model_file": "model.joblib",
+  "model_size_mb": 0.7746,
+  "inference": {
+    "infer_1_sentence_ms": 1.331,
+    "infer_test_total_s": 0.8764,
+    "infer_test_n": 3166,
+    "infer_1000_est_s": 0.2768
+  },
+  "majority_baseline_test": {
+    "majority_class": "giảng viên",
+    "accuracy": 0.7233101705622236,
+    "macro_f1": 0.20986070381231672
+  }
+}

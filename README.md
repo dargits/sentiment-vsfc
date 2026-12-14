@@ -73,8 +73,12 @@ python -m venv .venv
 
 Ghi chú:
 - Bản ghim đầy đủ của môi trường đã kiểm chứng nằm ở `requirements-lock.txt`.
-- Docker dùng PyTorch bản CPU; huấn luyện BiLSTM/PhoBERT nên chạy trên Google Colab GPU bằng `git pull` rồi gọi script trong `src/`.
-- Các lệnh huấn luyện, chạy web và Docker sẽ được bổ sung khi hoàn thành các giai đoạn tương ứng.
+- Docker dùng PyTorch bản CPU (`requirements.txt`).
+- **Huấn luyện học sâu trên Google Colab GPU (T4):** dùng `requirements-colab.txt` (**không** cài `requirements.txt` để giữ PyTorch CUDA sẵn có trên Colab), chạy qua notebook mỏng `notebooks/03_bilstm.ipynb` và `notebooks/04_phobert.ipynb` (quét 4 cấu hình với `seed=42` → chọn theo validation macro-F1 → chạy 3 seed `42 123 2024` và gộp `mean ± std`).
+  - *Thời gian ước tính trên Colab T4 (ước tính, cần đo thực tế khi chạy):*
+    - BiLSTM (quét 4 cấu hình + 3 seed): ~3–6 phút/bài toán (~6–12 phút cả cảm xúc & chủ đề).
+    - PhoBERT (`vinai/phobert-base`, fp16 + padding động): ~3–5 phút/lần chạy 4 epoch; quét 4 cấu hình + 2 seed bổ sung khoảng ~20–30 phút/bài toán (~40–60 phút cả 2 bài toán).
+- Các lệnh chạy web và Docker sẽ được bổ sung khi hoàn thành các giai đoạn tương ứng.
 
 ## Dữ liệu
 - Nguồn: Hugging Face [`uitnlp/vietnamese_students_feedback`](https://huggingface.co/datasets/uitnlp/vietnamese_students_feedback)

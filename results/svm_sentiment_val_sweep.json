@@ -1,0 +1,104 @@
+{
+  "task": "sentiment",
+  "seed": 42,
+  "selected": {
+    "name": "word_1_2_C0.5_balanced",
+    "ngram_max": 2,
+    "c": 0.5,
+    "class_weight": "balanced",
+    "use_char": false
+  },
+  "sweep": [
+    {
+      "config": "word_1_1_C1.0_balanced",
+      "ngram_max": 1,
+      "use_char": false,
+      "c": 1.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.8907,
+      "val_macro_f1": 0.7564,
+      "train_time_s": 0.184,
+      "f1_tiêu cực": 0.9066,
+      "f1_trung tính": 0.4324,
+      "f1_tích cực": 0.9301
+    },
+    {
+      "config": "word_1_2_C1.0_none",
+      "ngram_max": 2,
+      "use_char": false,
+      "c": 1.0,
+      "class_weight": "none",
+      "val_accuracy": 0.9116,
+      "val_macro_f1": 0.7435,
+      "train_time_s": 0.423,
+      "f1_tiêu cực": 0.9219,
+      "f1_trung tính": 0.3725,
+      "f1_tích cực": 0.9362
+    },
+    {
+      "config": "word_1_2_C1.0_balanced",
+      "ngram_max": 2,
+      "use_char": false,
+      "c": 1.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.909,
+      "val_macro_f1": 0.772,
+      "train_time_s": 0.371,
+      "f1_tiêu cực": 0.9204,
+      "f1_trung tính": 0.4571,
+      "f1_tích cực": 0.9384
+    },
+    {
+      "config": "word_1_2_C0.5_balanced",
+      "ngram_max": 2,
+      "use_char": false,
+      "c": 0.5,
+      "class_weight": "balanced",
+      "val_accuracy": 0.9116,
+      "val_macro_f1": 0.7755,
+      "train_time_s": 0.329,
+      "f1_tiêu cực": 0.9222,
+      "f1_trung tính": 0.4638,
+      "f1_tích cực": 0.9407
+    },
+    {
+      "config": "word_1_3_C1.0_balanced",
+      "ngram_max": 3,
+      "use_char": false,
+      "c": 1.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.9103,
+      "val_macro_f1": 0.7647,
+      "train_time_s": 0.585,
+      "f1_tiêu cực": 0.9207,
+      "f1_trung tính": 0.4341,
+      "f1_tích cực": 0.9392
+    },
+    {
+      "config": "word_char_C0.5_balanced",
+      "ngram_max": 2,
+      "use_char": true,
+      "c": 0.5,
+      "class_weight": "balanced",
+      "val_accuracy": 0.9071,
+      "val_macro_f1": 0.7714,
+      "train_time_s": 1.53,
+      "f1_tiêu cực": 0.9196,
+      "f1_trung tính": 0.4583,
+      "f1_tích cực": 0.9364
+    },
+    {
+      "config": "word_char_C1.0_balanced",
+      "ngram_max": 2,
+      "use_char": true,
+      "c": 1.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.9059,
+      "val_macro_f1": 0.7628,
+      "train_time_s": 1.382,
+      "f1_tiêu cực": 0.9188,
+      "f1_trung tính": 0.4348,
+      "f1_tích cực": 0.9348
+    }
+  ]
+}
