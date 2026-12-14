@@ -1,0 +1,139 @@
+{
+  "task": "topic",
+  "validation": {
+    "n_samples": 1583,
+    "accuracy": 0.7271004421983576,
+    "macro_precision": 0.1817751105495894,
+    "macro_recall": 0.25,
+    "macro_f1": 0.21049743964886614,
+    "weighted_f1": 0.6122111258012506,
+    "per_class": {
+      "giảng viên": {
+        "precision": 0.7271004421983576,
+        "recall": 1.0,
+        "f1": 0.8419897585954645,
+        "support": 1151
+      },
+      "chương trình đào tạo": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 267
+      },
+      "cơ sở vật chất": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 70
+      },
+      "khác": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 95
+      }
+    },
+    "confusion_matrix": [
+      [
+        1151,
+        0,
+        0,
+        0
+      ],
+      [
+        267,
+        0,
+        0,
+        0
+      ],
+      [
+        70,
+        0,
+        0,
+        0
+      ],
+      [
+        95,
+        0,
+        0,
+        0
+      ]
+    ],
+    "labels": [
+      "giảng viên",
+      "chương trình đào tạo",
+      "cơ sở vật chất",
+      "khác"
+    ],
+    "majority_class_id": 0,
+    "majority_class_name": "giảng viên"
+  },
+  "test": {
+    "n_samples": 3166,
+    "accuracy": 0.7233101705622236,
+    "macro_precision": 0.1808275426405559,
+    "macro_recall": 0.25,
+    "macro_f1": 0.20986070381231672,
+    "weighted_f1": 0.6071775258751805,
+    "per_class": {
+      "giảng viên": {
+        "precision": 0.7233101705622236,
+        "recall": 1.0,
+        "f1": 0.8394428152492669,
+        "support": 2290
+      },
+      "chương trình đào tạo": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 572
+      },
+      "cơ sở vật chất": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 145
+      },
+      "khác": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 159
+      }
+    },
+    "confusion_matrix": [
+      [
+        2290,
+        0,
+        0,
+        0
+      ],
+      [
+        572,
+        0,
+        0,
+        0
+      ],
+      [
+        145,
+        0,
+        0,
+        0
+      ],
+      [
+        159,
+        0,
+        0,
+        0
+      ]
+    ],
+    "labels": [
+      "giảng viên",
+      "chương trình đào tạo",
+      "cơ sở vật chất",
+      "khác"
+    ],
+    "majority_class_id": 0,
+    "majority_class_name": "giảng viên"
+  }
+}

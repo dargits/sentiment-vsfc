@@ -1,0 +1,8 @@
+config,ngram_max,use_char,c,class_weight,val_accuracy,val_macro_f1,train_time_s,f1_giảng viên,f1_chương trình đào tạo,f1_cơ sở vật chất,f1_khác
+word_1_1_C1.0_balanced,1,False,1.0,balanced,0.8326,0.7203,0.195,0.9072,0.6872,0.8732,0.4135
+word_1_2_C1.0_none,2,False,1.0,none,0.8718,0.7394,0.397,0.9267,0.7469,0.922,0.3622
+word_1_2_C1.0_balanced,2,False,1.0,balanced,0.8598,0.7455,0.342,0.9225,0.7324,0.9028,0.4242
+word_1_2_C0.5_balanced,2,False,0.5,balanced,0.8629,0.7565,0.312,0.9251,0.7303,0.9091,0.4615
+word_1_3_C1.0_balanced,3,False,1.0,balanced,0.8654,0.7564,0.53,0.9263,0.7374,0.9014,0.4606
+word_char_C0.5_balanced,2,True,0.5,balanced,0.861,0.7594,1.567,0.9212,0.7322,0.9014,0.4828
+word_char_C1.0_balanced,2,True,1.0,balanced,0.8541,0.7479,1.75,0.917,0.7199,0.9065,0.4483

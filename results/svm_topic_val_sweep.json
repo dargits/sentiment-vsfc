@@ -1,0 +1,111 @@
+{
+  "task": "topic",
+  "seed": 42,
+  "selected": {
+    "name": "word_char_C0.5_balanced",
+    "ngram_max": 2,
+    "c": 0.5,
+    "class_weight": "balanced",
+    "use_char": true
+  },
+  "sweep": [
+    {
+      "config": "word_1_1_C1.0_balanced",
+      "ngram_max": 1,
+      "use_char": false,
+      "c": 1.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.8326,
+      "val_macro_f1": 0.7203,
+      "train_time_s": 0.195,
+      "f1_giảng viên": 0.9072,
+      "f1_chương trình đào tạo": 0.6872,
+      "f1_cơ sở vật chất": 0.8732,
+      "f1_khác": 0.4135
+    },
+    {
+      "config": "word_1_2_C1.0_none",
+      "ngram_max": 2,
+      "use_char": false,
+      "c": 1.0,
+      "class_weight": "none",
+      "val_accuracy": 0.8718,
+      "val_macro_f1": 0.7394,
+      "train_time_s": 0.397,
+      "f1_giảng viên": 0.9267,
+      "f1_chương trình đào tạo": 0.7469,
+      "f1_cơ sở vật chất": 0.922,
+      "f1_khác": 0.3622
+    },
+    {
+      "config": "word_1_2_C1.0_balanced",
+      "ngram_max": 2,
+      "use_char": false,
+      "c": 1.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.8598,
+      "val_macro_f1": 0.7455,
+      "train_time_s": 0.342,
+      "f1_giảng viên": 0.9225,
+      "f1_chương trình đào tạo": 0.7324,
+      "f1_cơ sở vật chất": 0.9028,
+      "f1_khác": 0.4242
+    },
+    {
+      "config": "word_1_2_C0.5_balanced",
+      "ngram_max": 2,
+      "use_char": false,
+      "c": 0.5,
+      "class_weight": "balanced",
+      "val_accuracy": 0.8629,
+      "val_macro_f1": 0.7565,
+      "train_time_s": 0.312,
+      "f1_giảng viên": 0.9251,
+      "f1_chương trình đào tạo": 0.7303,
+      "f1_cơ sở vật chất": 0.9091,
+      "f1_khác": 0.4615
+    },
+    {
+      "config": "word_1_3_C1.0_balanced",
+      "ngram_max": 3,
+      "use_char": false,
+      "c": 1.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.8654,
+      "val_macro_f1": 0.7564,
+      "train_time_s": 0.53,
+      "f1_giảng viên": 0.9263,
+      "f1_chương trình đào tạo": 0.7374,
+      "f1_cơ sở vật chất": 0.9014,
+      "f1_khác": 0.4606
+    },
+    {
+      "config": "word_char_C0.5_balanced",
+      "ngram_max": 2,
+      "use_char": true,
+      "c": 0.5,
+      "class_weight": "balanced",
+      "val_accuracy": 0.861,
+      "val_macro_f1": 0.7594,
+      "train_time_s": 1.567,
+      "f1_giảng viên": 0.9212,
+      "f1_chương trình đào tạo": 0.7322,
+      "f1_cơ sở vật chất": 0.9014,
+      "f1_khác": 0.4828
+    },
+    {
+      "config": "word_char_C1.0_balanced",
+      "ngram_max": 2,
+      "use_char": true,
+      "c": 1.0,
+      "class_weight": "balanced",
+      "val_accuracy": 0.8541,
+      "val_macro_f1": 0.7479,
+      "train_time_s": 1.75,
+      "f1_giảng viên": 0.917,
+      "f1_chương trình đào tạo": 0.7199,
+      "f1_cơ sở vật chất": 0.9065,
+      "f1_khác": 0.4483
+    }
+  ]
+}

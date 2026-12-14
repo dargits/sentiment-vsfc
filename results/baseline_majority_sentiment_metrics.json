@@ -1,0 +1,107 @@
+{
+  "task": "sentiment",
+  "validation": {
+    "n_samples": 1583,
+    "accuracy": 0.5085281111813014,
+    "macro_precision": 0.16950937039376712,
+    "macro_recall": 0.3333333333333333,
+    "macro_f1": 0.2247347850362926,
+    "weighted_f1": 0.34285186725372496,
+    "per_class": {
+      "tiêu cực": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 705
+      },
+      "trung tính": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 73
+      },
+      "tích cực": {
+        "precision": 0.5085281111813014,
+        "recall": 1.0,
+        "f1": 0.6742043551088778,
+        "support": 805
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        705
+      ],
+      [
+        0,
+        0,
+        73
+      ],
+      [
+        0,
+        0,
+        805
+      ]
+    ],
+    "labels": [
+      "tiêu cực",
+      "trung tính",
+      "tích cực"
+    ],
+    "majority_class_id": 2,
+    "majority_class_name": "tích cực"
+  },
+  "test": {
+    "n_samples": 3166,
+    "accuracy": 0.5022109917877448,
+    "macro_precision": 0.16740366392924824,
+    "macro_recall": 0.3333333333333333,
+    "macro_f1": 0.22287636669470143,
+    "weighted_f1": 0.33579288349138525,
+    "per_class": {
+      "tiêu cực": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1409
+      },
+      "trung tính": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 167
+      },
+      "tích cực": {
+        "precision": 0.5022109917877448,
+        "recall": 1.0,
+        "f1": 0.6686291000841043,
+        "support": 1590
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        1409
+      ],
+      [
+        0,
+        0,
+        167
+      ],
+      [
+        0,
+        0,
+        1590
+      ]
+    ],
+    "labels": [
+      "tiêu cực",
+      "trung tính",
+      "tích cực"
+    ],
+    "majority_class_id": 2,
+    "majority_class_name": "tích cực"
+  }
+}
