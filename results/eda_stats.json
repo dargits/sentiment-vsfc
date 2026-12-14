@@ -1,0 +1,102 @@
+{
+  "n_sentences": {
+    "train": 11426,
+    "validation": 1583,
+    "test": 3166
+  },
+  "n_total": 16175,
+  "sentiment_distribution": {
+    "per_split": {
+      "train": {
+        "tiêu cực": 5325,
+        "trung tính": 458,
+        "tích cực": 5643
+      },
+      "validation": {
+        "tiêu cực": 705,
+        "trung tính": 73,
+        "tích cực": 805
+      },
+      "test": {
+        "tiêu cực": 1409,
+        "trung tính": 167,
+        "tích cực": 1590
+      }
+    },
+    "total": {
+      "tiêu cực": 7439,
+      "trung tính": 698,
+      "tích cực": 8038
+    },
+    "imbalance_ratio": 11.515759312320917
+  },
+  "topic_distribution": {
+    "per_split": {
+      "train": {
+        "giảng viên": 8166,
+        "chương trình đào tạo": 2201,
+        "cơ sở vật chất": 497,
+        "khác": 562
+      },
+      "validation": {
+        "giảng viên": 1151,
+        "chương trình đào tạo": 267,
+        "cơ sở vật chất": 70,
+        "khác": 95
+      },
+      "test": {
+        "giảng viên": 2290,
+        "chương trình đào tạo": 572,
+        "cơ sở vật chất": 145,
+        "khác": 159
+      }
+    },
+    "total": {
+      "giảng viên": 11607,
+      "chương trình đào tạo": 3040,
+      "cơ sở vật chất": 712,
+      "khác": 816
+    },
+    "imbalance_ratio": 16.301966292134832
+  },
+  "length_words": {
+    "count": 16175.0,
+    "mean": 14.22918083462133,
+    "std": 10.103769210525149,
+    "min": 2.0,
+    "25%": 8.0,
+    "50%": 11.0,
+    "75%": 17.0,
+    "max": 161.0
+  },
+  "length_chars": {
+    "count": 16175.0,
+    "mean": 58.76976816074188,
+    "std": 43.26499381043528,
+    "min": 4.0,
+    "25%": 31.0,
+    "50%": 46.0,
+    "75%": 73.0,
+    "max": 718.0
+  },
+  "empty_sentences": 0,
+  "duplicate_texts": 1,
+  "test_texts_in_train": 0,
+  "examples": {
+    "tiêu cực": [
+      "một số bài tập không rõ , không đi sâu .",
+      "không sửa bài chi tiết vì nghĩ nó dễ so với học sinh .",
+      "số bài thực hành quá nhiều cho một môn thực hành hình thức 2 ."
+    ],
+    "trung tính": [
+      "em không có ý kiến về mục này .",
+      "có nghĩ 2 buổi không hề báo trước .",
+      "sinh viên thực hiện làm bài tập theo nhóm ."
+    ],
+    "tích cực": [
+      "cho học sinh tích cực thuyết trình bằng tiếng anh .",
+      "giảng viên truyền đạt dễ hiểu và nhiệt tình .",
+      "ngoài giờ học thầy còn nói thêm về nhiều điều rất hay !"
+    ]
+  }
+}
