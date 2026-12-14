@@ -1,4 +1,4 @@
-# Ghim phiên bản (Python 3.11). Các phiên bản sẽ được kiểm chứng khi cài thật và chỉnh nếu cần.
+﻿# Ghim phiên bản đã kiểm chứng cài được trên Python 3.11.9 (Windows). Bản đóng băng đầy đủ: requirements-lock.txt.
 # PyTorch bản CPU: cài bằng  pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 # (trên Colab, torch có sẵn bản GPU; chỉ cần cài phần còn lại).
 

@@ -1,0 +1,4 @@
+# Công cụ phát triển local (chạy notebook). KHÔNG dùng trong Dockerfile.
+-r requirements.txt
+ipykernel==7.4.0
+nbconvert==7.18.0
